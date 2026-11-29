@@ -11,7 +11,7 @@
     pkgs.plex-desktop
     pkgs.htop
     pkgs.vkbasalt
-    pkgs.pkgsi686Linux.vkbasalt   # für 32-Bit-Spiele
+    pkgs.pkgsi686Linux.vkbasalt # für 32-Bit-Spiele
   ];
 
   environment.sessionVariables = {
@@ -22,6 +22,8 @@
   programs.thunderbird.enable = true;
 
   programs.niri.enable = true;
+  programs.hyprland.enable = true;
+
   systemd.user.services.niri.enableDefaultPath = false;
 
 }

@@ -38,6 +38,8 @@
     ./modules/neovim/neovim.nix
 
     #./modules/craftapps.nix
+
+    ./modules/hyprland/hyprland.nix
   ];
 
   #Niri Configuration
@@ -45,7 +47,6 @@
 
   programs.fuzzel.enable = true; # Super+D in the default setting (app launcher)
   programs.fish.enable = true; # Shell
-
 
   xdg.configFile."vkBasalt/AW2726DM-srgb.cube".source = ./modules/color/AW2726DM-srgb.cube;
   xdg.configFile."vkBasalt/vkBasalt.conf".text = ''

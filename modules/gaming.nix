@@ -22,7 +22,10 @@
     nvidiaSettings = true;
   };
 
-  hardware.graphics.enable = true;
+  hardware.graphics = {
+    extraPackages = [ pkgs.gamescope-wsi ];
+    extraPackages32 = [ pkgs.pkgsi686Linux.gamescope-wsi ];
+  };
 
   # Steam & proton ge
   programs.steam = {
@@ -32,6 +35,17 @@
     extraCompatPackages = with pkgs; [
       proton-ge-bin
     ];
+    gamescopeSession = {
+      enable = true;
+      args = [
+        "--hdr-enabled"
+      ];
+      env = {
+        DXVK_HDR = "1";
+        ENABLE_GAMESCOPE_WSI = "1";
+        ENABLE_HDR_WSI = "1";
+      };
+    };
   };
 
   # gamemode
@@ -44,9 +58,8 @@
   programs = {
     gamescope = {
       enable = true;
-      capSysNice = true;
+      capSysNice = false;
     };
-    steam.gamescopeSession.enable = true;
   };
 
   # ProtonUp-QT & Lutris
