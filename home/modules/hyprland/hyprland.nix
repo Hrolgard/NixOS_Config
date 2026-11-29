@@ -35,7 +35,7 @@ in
 
   # The mere existence of hyprland.lua switches Hyprland to the Lua config.
   # Hyprland itself is enabled on the system level (programs.hyprland.enable).
-  xdg.configFile."hypr/hyprland.lua".source = ./hyprland/hyprland.lua;
+  xdg.configFile."hypr/hyprland.lua".source = ./hyprland.lua;
 
   # The ICC profile used by the "icc" mode is expected at
   # ~/.local/share/icc/AW2726DM-rtings.icm. It is already placed there by the

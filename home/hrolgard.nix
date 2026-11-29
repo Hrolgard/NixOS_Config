@@ -55,4 +55,6 @@
     toggleKey = Home
   '';
 
+  wayland.windowManager.hyprland.systemd.enable = false;
+
 }
