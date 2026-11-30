@@ -23,8 +23,8 @@
   };
 
   hardware.graphics = {
-    extraPackages = [ pkgs.gamescope-wsi ];
-    extraPackages32 = [ pkgs.pkgsi686Linux.gamescope-wsi ];
+    enable = true;
+    enable32Bit = true;
   };
 
   # Steam & proton ge
@@ -35,30 +35,18 @@
     extraCompatPackages = with pkgs; [
       proton-ge-bin
     ];
-    gamescopeSession = {
-      enable = true;
-      args = [
-        "--hdr-enabled"
-      ];
-      env = {
-        DXVK_HDR = "1";
-        ENABLE_GAMESCOPE_WSI = "1";
-        ENABLE_HDR_WSI = "1";
-      };
-    };
   };
 
   # gamemode
   programs.gamemode = {
     enable = true;
-    settings.general.desiredgov = "performance";
   };
 
   #gamescope
   programs = {
     gamescope = {
       enable = true;
-      capSysNice = false;
+      capSysNice = true;
     };
   };
 

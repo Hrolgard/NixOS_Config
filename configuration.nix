@@ -53,18 +53,6 @@
     LC_TIME = "de_DE.UTF-8";
   };
 
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-  programs.xwayland.enable = true;
-  environment.systemPackages = with pkgs; [
-    xwayland-satellite
-  ];
-
-  # Enable the KDE Plasma Desktop Environment.
-  # sddm = false, because I use the noctalia greeter
-  services.displayManager.sddm.enable = false;
-  services.desktopManager.plasma6.enable = true;
-
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "de";
@@ -87,6 +75,7 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "gamemode"
     ];
   };
 

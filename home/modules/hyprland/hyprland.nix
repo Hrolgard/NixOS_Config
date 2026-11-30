@@ -1,5 +1,5 @@
 { pkgs, ... }:
-
+# Remember to enabled Hyprland in the system config.
 let
   # Switches the color mode (sdr / icc / hdr). hyprland.lua reads the state
   # file when it loads, so the script writes it and reloads the config.
