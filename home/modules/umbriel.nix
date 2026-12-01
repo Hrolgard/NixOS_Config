@@ -35,12 +35,12 @@
         mode = "2560x1440@239.970";
         #   position = [ 0 0 ];
         #   scale = 1.25;
-        vrr = "fullscreen";
+        vrr = "disabled";
         hdr = "on"; # "off", "on", "auto", "fullscreen"
         sdr_white = 203;
         sdr_transfer = "gamma22"; # oder "srgb"
-        #   color_profile = "edid";   # oder Pfad zu einer ICC-Datei
-        #   sdr_gamut = "srgb";       # oder "native"
+        # color_profile = "edid"; # oder Pfad zu einer ICC-Datei
+        # sdr_gamut = "srgb"; # oder "native"
       };
 
       appearance.blur.radius = 3;
@@ -122,6 +122,11 @@
         "Mod+Ctrl+K" = "window-move-up";
         "Mod+Ctrl+L" = "column-move-right";
 
+        "Mod+WheelLeft" = "window-focus-left";
+        "Mod+WheelRight" = "window-focus-right";
+        "Mod+Ctrl+WheelLeft" = "column-move-left";
+        "Mod+Ctrl+WheelRight" = "column-move-right";
+
         # Fensterzustand und Layout
         "Mod+T" = {
           action = "window-toggle-floating";
@@ -165,8 +170,6 @@
         };
         "Mod+Alt+Right" = "column-focus-tab-next";
         "Mod+Alt+Left" = "column-focus-tab-previous";
-        "Mod+WheelLeft" = "window-focus-left";
-        "Mod+WheelRight" = "window-focus-right";
         "Mod+O" = {
           action = "overview-toggle";
           repeat = false;
