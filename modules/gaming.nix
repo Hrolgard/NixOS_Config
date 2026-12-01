@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  inputs,
+  config,
+  pkgs,
+  ...
+}:
 {
   # NVIDIA-Grafiktreiber (proprietaer, stable branch)
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -34,6 +39,7 @@
     dedicatedServer.openFirewall = true;
     extraCompatPackages = with pkgs; [
       proton-ge-bin
+      inputs.proton-cachyos.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
 
