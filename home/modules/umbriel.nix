@@ -37,7 +37,7 @@
         #   scale = 1.25;
         vrr = "disabled";
         hdr = "on"; # "off", "on", "auto", "fullscreen"
-        sdr_white = 203;
+        sdr_white = 170;
         sdr_transfer = "gamma22"; # oder "srgb"
         # color_profile = "edid"; # oder Pfad zu einer ICC-Datei
         # sdr_gamut = "srgb"; # oder "native"
