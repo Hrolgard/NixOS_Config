@@ -39,7 +39,7 @@
 
     #./modules/craftapps.nix
 
-    ./modules/hyprland/hyprland.nix
+    # ./modules/hyprland/hyprland.nix
     ./modules/umbriel.nix
   ];
 
@@ -56,6 +56,6 @@
     toggleKey = Home
   '';
 
-  wayland.windowManager.hyprland.systemd.enable = false;
+  # wayland.windowManager.hyprland.systemd.enable = false;
 
 }

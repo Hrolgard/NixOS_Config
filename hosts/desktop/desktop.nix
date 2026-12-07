@@ -12,5 +12,5 @@
     pkgsi686Linux.vkbasalt # für 32-Bit-Spiele
   ];
 
-  programs.hyprland.enable = true;
+  # programs.hyprland.enable = true;
 }
