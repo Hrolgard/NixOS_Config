@@ -7,10 +7,9 @@
 {
   imports = [
     # Gemeinsame Module fuer alle Hosts.
-    ./modules/audio.nix
-    ./modules/common-apps.nix
-    ./modules/noctalia_greeter.nix
-    ./modules/audacity.nix
+    ./modules/pipewire.nix
+    ./modules/desktop-session.nix
+    ./modules/noctalia-greeter.nix
   ];
 
   # Bootloader.

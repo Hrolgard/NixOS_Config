@@ -2,8 +2,8 @@
 
 ## Repo shape (NixOS flake)
 - Entrypoint: `flake.nix` (`nixosConfigurations.framework|desktop`; `formatter.x86_64-linux = nixfmt`).
-- `mkHost` in `flake.nix` owns host wiring: sets `networking.hostName = <host>`; imports `configuration.nix`, `hosts/<host>/<host>.nix`, then Home Manager for user `hrolgard` with `./home/hrolgard.nix` + `./home/hosts/<host>.nix` (`useGlobalPkgs = true`, `useUserPackages = true`, `backupFileExtension = "backup"`).
-- Shared system: `configuration.nix` + `modules/*.nix`. Host system: `hosts/<host>/<host>.nix` (+ `hardware-configuration.nix`). Shared HM: `home/hrolgard.nix` + `home/modules/*`. Per-host HM: `home/hosts/<host>.nix`.
+- `mkHost` owns host wiring: sets `networking.hostName = <host>`; imports `system/configuration.nix`, `system/hosts/${hostName}`, then Home Manager for user `hrolgard` with `./home/hrolgard.nix` + `./home/hosts/<host>.nix` (`useGlobalPkgs = true`, `useUserPackages = true`, `backupFileExtension = "backup"`).
+- Layout is layer-first: `system/` = NixOS (OS/services/hardware/boot/DM); `home/` = Home Manager (user apps/config/dotfiles). Each has `modules/` (shared) and `hosts/` (machine-only deltas).
 
 ## Commands (verified)
 - Format Nix: `nix fmt`
@@ -13,9 +13,12 @@
 
 ## Repo-specific gotchas
 - Do not set `networking.hostName` in host modules; `mkHost` owns it. Keep `system.stateVersion` / `home.stateVersion` aligned with existing values (`26.05`) unless intentionally migrating.
-- Desktop-only system bits: imports `modules/gaming.nix` (NVIDIA stable + Steam/proton-cachyos/gamemode/gamescope), `modules/secureboot_lanzaboote.nix`, `modules/audio_production.nix`; `programs.hyprland` enable is currently commented out. Framework imports only `modules/audio_production.nix` at system level.
-- `modules/secureboot_lanzaboote.nix` force-disables systemd-boot and expects manual `sbctl` setup (`pkiBundle = /var/lib/sbctl`); follow the module comment/docs before enabling or switching.
-- Greeter pairing: Noctalia greeter is enabled (`modules/noctalia_greeter.nix`), while `modules/common-apps.nix` sets `services.displayManager.sddm.enable = false`; keep these consistent.
-- Two different `audio_production.nix` files exist: `modules/audio_production.nix` (system: PipeWire JACK, RT limits, perf governor) vs `home/modules/audio_production.nix` (HM: REAPER/reaper-flake plugins, yabridge, plugin paths). Edit the intended layer.
+- Placement rule: system = hardware/services/OS integration/users/nix (incl. system-integrated programs like Steam/Gamescope/Gamemode). Home = user packages + user config/dotfiles/theming (default for GUI/CLI apps). Host dirs = machine-only deltas.
+- Desktop-only system bits: `system/modules/gaming.nix` (NVIDIA stable + Steam/proton-cachyos/gamescope) and `system/modules/secureboot-lanzaboote.nix`. Framework is minimal (pro-audio + bluetooth).
+- Gamemode is intentional on both hosts but for different reasons: `system/modules/gamemode.nix` is the single owner; `system/modules/gaming.nix` and `system/modules/pro-audio.nix` both import it (desktop imports both; NixOS dedupes module imports by path).
+- `system/modules/secureboot-lanzaboote.nix` force-disables systemd-boot and expects manual `sbctl` setup (`pkiBundle = /var/lib/sbctl`); follow the module comment/docs before enabling or switching.
+- Greeter pairing: Noctalia greeter is enabled (`system/modules/noctalia-greeter.nix`), while `system/modules/desktop-session.nix` sets `services.displayManager.sddm.enable = false`; keep these consistent.
+- Name split to avoid collision: `system/modules/pro-audio.nix` (PipeWire JACK/RT limits, imports gamemode) vs `home/modules/reaper.nix` (REAPER/reaper-flake plugins, yabridge, plugin paths). Edit the intended layer.
+- Host-specific HM lives in `home/hosts/<host>.nix` (e.g. desktop DP-1/Umbriel output, vkBasalt profile, `btop-cuda`, REAPER import). Keep framework free of desktop monitor/GPU-only bits.
 - Home Manager may leave `*.backup` files on collision (`backupFileExtension = "backup"`); avoid creating conflicting managed-file targets.
-- `configuration.nix` configures `noctalia.cachix.org` substituter/trusted key; preserve unless intentionally changing binary-cache trust.
+- `system/configuration.nix` configures `noctalia.cachix.org` substituter/trusted key; preserve unless intentionally changing binary-cache trust.

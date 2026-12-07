@@ -23,7 +23,11 @@
 
     settings = {
       mgr = {
-        ratio = [ 1 3 4 ];
+        ratio = [
+          1
+          3
+          4
+        ];
         sort_by = "natural";
         sort_dir_first = true;
         show_hidden = true;
@@ -32,8 +36,16 @@
 
       # Git status markers in the file list (needs the git plugin)
       plugin.prepend_fetchers = [
-        { group = "git"; url = "*"; run = "git"; }
-        { group = "git"; url = "*/"; run = "git"; }
+        {
+          group = "git";
+          url = "*";
+          run = "git";
+        }
+        {
+          group = "git";
+          url = "*/";
+          run = "git";
+        }
       ];
     };
 
@@ -44,7 +56,10 @@
         desc = "Enter directory or open file";
       }
       {
-        on = [ "c" "m" ];
+        on = [
+          "c"
+          "m"
+        ];
         run = "plugin chmod";
         desc = "Chmod selected files";
       }

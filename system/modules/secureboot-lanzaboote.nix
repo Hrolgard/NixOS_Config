@@ -11,7 +11,13 @@
   https://nix-community.github.io/lanzaboote/
 */
 
-{ pkgs, lib, inputs, ... }: {
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
+{
   imports = [
     inputs.lanzaboote.nixosModules.lanzaboote
   ];

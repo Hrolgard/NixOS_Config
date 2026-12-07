@@ -3,14 +3,12 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/gaming.nix
-    ../../modules/secureboot_lanzaboote.nix
-    ../../modules/audio_production.nix
+    ../../modules/secureboot-lanzaboote.nix
+    ../../modules/pro-audio.nix
   ];
 
   environment.systemPackages = with pkgs; [
     vkbasalt
     pkgsi686Linux.vkbasalt # für 32-Bit-Spiele
   ];
-
-  # programs.hyprland.enable = true;
 }

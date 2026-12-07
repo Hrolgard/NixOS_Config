@@ -5,6 +5,8 @@
   ...
 }:
 {
+  imports = [ ./gamemode.nix ];
+
   # NVIDIA-Grafiktreiber (proprietaer, stable branch)
   services.xserver.videoDrivers = [ "nvidia" ];
 
@@ -43,11 +45,6 @@
     ];
   };
 
-  # gamemode
-  programs.gamemode = {
-    enable = true;
-  };
-
   #gamescope
   programs = {
     gamescope = {
@@ -55,10 +52,4 @@
       capSysNice = true;
     };
   };
-
-  # ProtonUp-QT & Lutris
-  environment.systemPackages = with pkgs; [
-    protonup-qt
-    lutris
-  ];
 }

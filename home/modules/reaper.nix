@@ -1,4 +1,10 @@
-{ config, pkgs, lib, inputs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 
 let
   reaperImGuiLibs = lib.makeLibraryPath [
@@ -42,7 +48,7 @@ in
       reapack = {
         enable = true;
         synchronizeOnActivation = true;
-         repositories = [
+        repositories = [
           {
             name = "Reapertips";
             url = "https://github.com/Reapertips/ReaScripts/raw/master/index.xml";
@@ -156,20 +162,20 @@ in
 
     # --- Guitar Amp Modeling & Overdrive ---
     neural-amp-modeler-lv2 # NAM amp/pedal capture loader (LV2)
-    chow-centaur           # Native Klon Centaur overdrive
+    chow-centaur # Native Klon Centaur overdrive
 
     # --- Native Linux Instruments & Effects ---
     vital
-    surge-xt               # Hybrid synth for keys, pads & leads
+    surge-xt # Hybrid synth for keys, pads & leads
     decent-sampler
     sfizz
     lsp-plugins
     dragonfly-reverb
-    x42-plugins            # LUFS loudness/phase meters & studio utilities
-    chow-tape-model        # Analog tape saturation
+    x42-plugins # LUFS loudness/phase meters & studio utilities
+    chow-tape-model # Analog tape saturation
 
     # --- Audio Routing & Sample Utilities ---
-    carla                  # Standalone plugin host & rack
+    carla # Standalone plugin host & rack
 
     # --- Windows VST Bridge ---
     yabridge
@@ -192,6 +198,10 @@ in
     exec = "gamemoderun ${reaperWithLibs}/bin/reaper %F";
     icon = "cockos-reaper";
     terminal = false;
-    categories = [ "AudioVideo" "Audio" "Recorder" ];
+    categories = [
+      "AudioVideo"
+      "Audio"
+      "Recorder"
+    ];
   };
 }

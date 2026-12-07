@@ -30,22 +30,25 @@
 
       # screencast.disable_dynamic_confirmation = true;
 
-      # Outputs sind maschinenspezifisch: Namen mit `umbriel outputs` ermitteln.
-      output."DP-1" = {
-        mode = "2560x1440@239.970";
-        #   position = [ 0 0 ];
-        #   scale = 1.25;
-        vrr = "disabled";
-        hdr = "on"; # "off", "on", "auto", "fullscreen"
-        sdr_white = 170;
-        sdr_transfer = "gamma22"; # oder "srgb"
-        # color_profile = "edid"; # oder Pfad zu einer ICC-Datei
-        # sdr_gamut = "srgb"; # oder "native"
-      };
+      # Host-spezifische Output-Einstellungen liegen in home/hosts/<host>.nix
 
       appearance.blur.radius = 3;
 
-      input.keyboard.numlock_toggle = true;
+      input = {
+        keyboard.numlock_toggle = true;
+
+        cursor = {
+          hide_timeout_ms = 10000;
+          # follows_focus = false;
+          # hide_when_typing = false;
+          # hide_on_touch = true;
+        };
+
+        drag_edge_scroll = {
+          enabled = true;
+          # trigger_zone = 30;
+        };
+      };
 
       # Achtung: Diese Tabelle ersetzt die eingebauten Keybinds komplett.
       keybinds = {
@@ -219,74 +222,13 @@
           0.333
           0.5
           0.667
+          1.0
         ];
-        # client_maximize = "column";
-        scrolling.default_extent_fraction = 0.5;
+        # scrolling = {
+        #   default_extent_fraction = 0.5;
+        # };
       };
 
-      window_rule = [
-        # Alle Fenster per Blur über dem gecachten Wallpaper-Blur
-        { blur = true; }
-
-        {
-          match.app_id = "^dev.noctalia.Noctalia$";
-          default_floating = true;
-          default_floating_size_px = {
-            width = 1020;
-            height = 900;
-          };
-        }
-        {
-          match.app_id = "^dev.noctalia.UmbrielSharePicker$";
-          default_floating = true;
-          default_floating_size_px = {
-            width = 800;
-            height = 600;
-          };
-        }
-        {
-          match.title = "^(Picture-in-Picture|Picture in picture)$";
-          default_floating = true;
-          default_maximize = false;
-          default_position = {
-            x = 20;
-            y = 20;
-            anchor = "bottom_right";
-          };
-        }
-        {
-          match.title = "^notificationtoasts_.+_desktop";
-          default_position = {
-            x = 0;
-            y = 0;
-            anchor = "bottom_right";
-          };
-          default_focused = false;
-          default_pinned = true;
-        }
-
-        # Beispiel: Mauszeiger in Spielen im Fenster halten
-        # { match.app_id = "^steam_app_.*$"; confine_pointer = true; }
-      ];
-
-      layer_rule = [
-        {
-          match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
-          blur = true;
-          blur_ignore_alpha = 0.5;
-          blur_popups = true;
-        }
-        {
-          match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$";
-          blur_optimized = false;
-        }
-      ];
-
-      hot_corners.top_left = {
-        enabled = true;
-        delay_ms = 500;
-        action = "overview-open";
-      };
     };
   };
 }

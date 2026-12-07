@@ -75,8 +75,8 @@
           modules = [
             { networking.hostName = hostName; }
 
-            ./configuration.nix
-            ./hosts/${hostName}/${hostName}.nix
+            ./system/configuration.nix
+            ./system/hosts/${hostName}
 
             home-manager.nixosModules.home-manager
             {
