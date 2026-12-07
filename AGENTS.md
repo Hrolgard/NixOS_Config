@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Repo shape (NixOS flake)
-- Entrypoint: `flake.nix` (`nixosConfigurations.framework|desktop`; `formatter.x86_64-linux = nixfmt`).
+- Entrypoint: `flake.nix` (`nixosConfigurations.framework|desktop`; `formatter.x86_64-linux = nixfmt-tree`).
 - `mkHost` owns host wiring: sets `networking.hostName = <host>`; imports `system/configuration.nix`, `system/hosts/${hostName}`, then Home Manager for user `hrolgard` with `./home/hrolgard.nix` + `./home/hosts/<host>.nix` (`useGlobalPkgs = true`, `useUserPackages = true`, `backupFileExtension = "backup"`).
 - Layout is layer-first: `system/` = NixOS (OS/services/hardware/boot/DM); `home/` = Home Manager (user apps/config/dotfiles). Each has `modules/` (shared) and `hosts/` (machine-only deltas).
 
