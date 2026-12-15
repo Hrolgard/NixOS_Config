@@ -22,7 +22,8 @@
     mode = "2560x1440@239.970";
     #   position = [ 0 0 ];
     #   scale = 1.25;
-    vrr = "disabled";
+    vrr = "fullscreen";
+    direct_scanout = true;
     hdr = "on"; # "off", "on", "auto", "fullscreen"
     sdr_white = 170;
     sdr_transfer = "gamma22"; # oder "srgb"
