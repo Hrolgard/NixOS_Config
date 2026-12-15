@@ -30,6 +30,7 @@
     #./modules/craftapps.nix
     # ./modules/hyprland/hyprland.nix
     ./modules/umbriel.nix
+    ./modules/mpv.nix
   ];
 
   #Niri Configuration
