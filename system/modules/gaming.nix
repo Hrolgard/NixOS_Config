@@ -32,6 +32,10 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
+    extraPackages = with pkgs; [
+      nvidia-vaapi-driver # Bridges VA-API requests directly to NVDEC
+      libvdpau-va-gl
+    ];
   };
 
   # Steam & proton ge
@@ -41,7 +45,7 @@
     dedicatedServer.openFirewall = true;
     extraCompatPackages = with pkgs; [
       proton-ge-bin
-      inputs.proton-cachyos.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.proton-cachyos.packages.${pkgs.stdenv.hostPlatform.system}.proton-cachyos-v3
     ];
   };
 
@@ -52,4 +56,9 @@
       capSysNice = true;
     };
   };
+
+  # Add the WSI driver layer directly to system packages so your NVIDIA driver can see it
+  environment.systemPackages = with pkgs; [
+    gamescope-wsi
+  ];
 }
