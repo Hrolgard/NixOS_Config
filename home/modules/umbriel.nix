@@ -202,17 +202,22 @@
         "Mod+Ctrl+WheelDown" = "column-move-to-workspace-next";
         "Mod+Ctrl+WheelUp" = "column-move-to-workspace-previous";
 
+        "Mod+Page_Down" = "workspace-next";
+        "Mod+Page_Up" = "workspace-previous";
+        "Mod+Ctrl+Page_Down" = "column-move-to-workspace-next";
+        "Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous";
+
         # Scratchpad
         "Mod+Ctrl+Space" = {
-          action = "window-move-to-scratchpad";
+          action = "window-move-to-scratchpad scratchpad-1";
           repeat = false;
         };
-        "Mod+Space" = "scratchpad-toggle";
+        "Mod+Space" = "scratchpad-toggle scratchpad-1";
         "Mod+Shift+Space" = {
-          action = "window-restore-from-scratchpad";
+          action = "window-restore-from-scratchpad scratchpad-1";
           repeat = false;
         };
-        "Mod+Tab" = "scratchpad-focus-next";
+        "Mod+Tab" = "scratchpad-focus-next scratchpad-1";
 
       };
 
@@ -227,8 +232,21 @@
         # scrolling = {
         #   default_extent_fraction = 0.5;
         # };
+        gap = 4;
       };
 
+      scratchpad = [
+        {
+          name = "scratchpad-1";
+          layout = {
+            mode = "dwindle";
+            dwindle = {
+              preserve_split = false;
+              new_toward_cursor = false;
+            };
+          };
+        }
+      ];
     };
   };
 }
