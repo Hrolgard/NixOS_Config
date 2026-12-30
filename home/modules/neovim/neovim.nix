@@ -54,13 +54,6 @@
       lua-language-server
       bash-language-server
 
-      # Rust toolchain (rust-analyzer, formatter, linter)
-      rust-analyzer
-      rustfmt
-      clippy
-      cargo
-      rustc
-
       # Formatters
       nixfmt
       stylua
