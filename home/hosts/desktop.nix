@@ -2,6 +2,7 @@
 {
   imports = [
     ../modules/reaper.nix
+    ../modules/plex.nix
   ];
 
   home.packages = with pkgs; [
