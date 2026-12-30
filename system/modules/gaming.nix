@@ -45,7 +45,7 @@
     dedicatedServer.openFirewall = true;
     extraCompatPackages = with pkgs; [
       proton-ge-bin
-      inputs.proton-cachyos.packages.${pkgs.stdenv.hostPlatform.system}.proton-cachyos-v3
+      #inputs.proton-cachyos.packages.${pkgs.stdenv.hostPlatform.system}.proton-cachyos-v3
     ];
   };
 
